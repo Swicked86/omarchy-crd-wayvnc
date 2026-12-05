@@ -2,6 +2,25 @@
 
 Use Chrome Remote Desktop (CRD) to view and control the live Hyprland desktop on Omarchy.
 
+## Quick start with an AI agent
+
+Paste this prompt into any coding agent that has shell access on your Omarchy machine (Claude Code, Codex, Grok, or whichever agent is set as your Omarchy default). The prompt is self-contained.
+
+```text
+Set up Chrome Remote Desktop (CRD) so it shows my live Hyprland desktop on this Omarchy machine. Use the repo https://github.com/Swicked86/omarchy-crd-wayvnc and follow its README.md ("Install" section) exactly. Work on your own and report at the end.
+
+Steps:
+1. Run `git clone https://github.com/Swicked86/omarchy-crd-wayvnc ~/omarchy-crd-wayvnc` (use `git -C ~/omarchy-crd-wayvnc pull` if it exists). Read README.md and scripts/install.sh before running anything.
+2. Confirm the machine is Omarchy on Hyprland: `echo $WAYLAND_DISPLAY` is set and `hyprctl monitors` works. Run from a terminal inside the Hyprland session. If either check fails, stop and tell me.
+3. Check that CRD is installed: `test -x /opt/google/chrome-remote-desktop/chrome-remote-desktop`. If missing, install the AUR package `chrome-remote-desktop` with the AUR helper present on the system (`yay` or `paru`). Registering this machine as a CRD host needs my Google sign-in and a PIN of my choice, which only I can do. If `~/.config/chrome-remote-desktop/host#*.json` does not exist, stop after the install and give me the exact steps from README.md ("Install", step 1). Continue once I confirm registration is done.
+4. Run `scripts/install.sh` from the repo. If I have more than one monitor, ask which monitor to share and pass its name (from `hyprctl monitors`) as the first argument. The script uses sudo for pacman, one systemd drop-in under /etc/systemd/system, and restarting chrome-remote-desktop@$USER. Run the sudo commands together so I am prompted once. Restarting CRD ends any active remote session, so tell me before that step.
+5. Run `scripts/verify.sh`. Every line must print `ok`. If a line prints FAIL, diagnose with the README "Troubleshooting" table and `journalctl --user -u wayvnc` and `journalctl -b -u chrome-remote-desktop@$USER`, fix the cause, and run verify again.
+6. Tell me to connect from https://remotedesktop.google.com/access on another device and confirm I see my live desktop. If I report a black screen or a crash, continue troubleshooting from the README.
+7. Append a short entry (date, packages installed, files created, revert steps) to my system changelog if one exists (`~/Documents/system-changes.md`).
+
+Rules: modify only the files that README.md lists. Keep wayvnc bound to 127.0.0.1. Show me the final `scripts/verify.sh` output and list every file you created or changed.
+```
+
 CRD's Linux host only runs its own X11 session. It has no Wayland host, and Hyprland provides no RemoteDesktop portal backend. On a Hyprland-only install, connecting to CRD tries to start an X session that does not exist, and the connection crashes. This repo fills that gap with a loopback-only bridge:
 
 ```
