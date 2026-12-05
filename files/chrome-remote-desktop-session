@@ -1,0 +1,8 @@
+#!/bin/bash
+# CRD X session: show the live Hyprland screen via loopback-only wayvnc.
+openbox &
+sleep 1
+while true; do
+  vncviewer -SecurityTypes None -FullScreen -Maximize 127.0.0.1::5900
+  sleep 2
+done
