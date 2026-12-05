@@ -28,7 +28,7 @@ CRD handles authentication and transport. wayvnc listens only on `127.0.0.1`, so
 | pipewire / wireplumber | 1.6.12 / 0.5.19 |
 | Display | one 3840x2160 monitor |
 
-Other versions and multi-monitor setups follow the same steps. They are untested.
+The CRD package was the locally built AUR package (`pacman -Qm` lists it as a foreign package). Installs from Google's own `.deb`, other packagers, or other versions follow the same steps, and the steps were not run against them. Multi-monitor setups are untested.
 
 ## Install
 
